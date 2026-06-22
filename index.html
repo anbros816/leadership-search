@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>리더십 아카데미 강사 검색 | 미래에셋증권 인재개발팀</title>
+<style>
+:root {
+  --orange:#F58220; --navy:#043B72; --orange-l:#FEF0E3; --navy-l:#EBF0F7;
+  --orange-m:#F9A05A; --navy-m:#1A5FA0; --white:#fff;
+  --g50:#F8F9FA; --g100:#F1F3F5; --g200:#E9ECEF; --g300:#CED4DA;
+  --g500:#868E96; --g700:#495057; --g900:#212529;
+  --font:'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--font);background:var(--g50);color:var(--g900);min-height:100vh}
+
+/* ─── HEADER ─── */
+.hdr{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-m) 100%);
+  border-bottom:4px solid var(--orange);position:sticky;top:0;z-index:100;
+  box-shadow:0 2px 16px rgba(4,59,114,.2)}
+.hdr-in{max-width:1260px;margin:0 auto;padding:14px 24px;
+  display:flex;align-items:center;gap:16px}
+.logo{background:var(--orange);color:#fff;font-weight:800;font-size:12px;
+  padding:5px 10px;border-radius:4px;letter-spacing:.5px;white-space:nowrap}
+.hdr-title{flex:1}
+.hdr-title h1{color:#fff;font-size:19px;font-weight:700}
+.hdr-title p{color:rgba(255,255,255,.6);font-size:11px;margin-top:2px}
+.ai-pill{background:rgba(245,130,32,.15);border:1px solid var(--orange);
+  color:var(--orange-m);font-size:11px;font-weight:700;padding:4px 10px;
+  border-radius:20px;display:flex;align-items:center;gap:5px;white-space:nowrap}
+.dot{width:6px;height:6px;background:var(--orange);border-radius:50%;animation:pulse 1.5s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+
+/* ─── MAIN ─── */
+.main{max-width:1260px;margin:0 auto;padding:20px 24px}
+
+/* ─── STATS ─── */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.stat{background:#fff;border-radius:12px;padding:13px 16px;
+  box-shadow:0 2px 8px rgba(4,59,114,.06);display:flex;align-items:center;gap:12px}
+.stat-ico{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;
+  justify-content:center;font-size:16px;flex-shrink:0}
+.bg-o{background:var(--orange-l)} .bg-n{background:var(--navy-l)}
+.stat-num{font-size:20px;font-weight:800;color:var(--navy)}
+.stat-lbl{font-size:11px;color:var(--g500)}
+
+/* ─── SEARCH ─── */
+.search-box-wrap{background:#fff;border-radius:16px;padding:22px 24px;
+  box-shadow:0 2px 12px rgba(4,59,114,.07);margin-bottom:16px}
+.s-label{font-size:13px;font-weight:700;color:var(--navy);margin-bottom:10px;
+  display:flex;align-items:center;gap:6px}
+.s-label::before{content:'';width:3px;height:14px;background:var(--orange);
+  border-radius:2px;display:inline-block}
+.s-row{display:flex;gap:8px;margin-bottom:14px}
+.s-input{flex:1;padding:12px 16px;border:2px solid var(--g300);border-radius:10px;
+  font-size:14px;font-family:var(--font);outline:none;transition:border-color .15s}
+.s-input:focus{border-color:var(--orange)}
+.s-input::placeholder{color:var(--g500)}
+.btn{padding:12px 20px;background:var(--orange);color:#fff;border:none;
+  border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;
+  font-family:var(--font);transition:background .15s,transform .1s;white-space:nowrap}
+.btn:hover{background:#D97012}
+.btn:active{transform:scale(.98)}
+.btn:disabled{background:var(--g300);cursor:not-allowed}
+.btn-sec{background:var(--navy)}
+.btn-sec:hover{background:#032d58}
+
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{padding:5px 13px;border-radius:20px;font-size:12px;font-weight:600;cursor:pointer;
+  border:1.5px solid transparent;transition:all .12s;background:var(--g100);color:var(--g700)}
+.chip:hover{background:var(--orange-l);color:var(--orange);border-color:var(--orange)}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+
+/* ─── GRID ─── */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+
+/* ─── PANEL ─── */
+.panel{background:#fff;border-radius:16px;box-shadow:0 2px 12px rgba(4,59,114,.07);overflow:hidden}
+.panel-hdr{padding:14px 18px;display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid var(--g100)}
+.panel-ttl{font-size:13px;font-weight:700;color:var(--navy);display:flex;align-items:center;gap:8px}
+.p-ico{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;
+  justify-content:center;font-size:14px}
+.p-ico-n{background:var(--navy-l)} .p-ico-o{background:var(--orange-l)}
+.badge{background:var(--orange-l);color:var(--orange);font-size:11px;
+  font-weight:700;padding:2px 8px;border-radius:10px}
+.panel-body{height:500px;overflow-y:auto}
+.panel-body::-webkit-scrollbar{width:4px}
+.panel-body::-webkit-scrollbar-thumb{background:var(--g300);border-radius:2px}
+
+/* ─── CARD ─── */
+.card{padding:12px 16px;border-bottom:1px solid var(--g100);cursor:pointer;transition:background .1s}
+.card:hover{background:var(--orange-l)}
+.card.sel{background:var(--orange-l);border-left:3px solid var(--orange)}
+.card-top{display:flex;align-items:flex-start;gap:10px}
+.avatar{width:38px;height:38px;border-radius:9px;flex-shrink:0;
+  background:linear-gradient(135deg,var(--navy),var(--navy-m));
+  display:flex;align-items:center;justify-content:center;
+  color:#fff;font-size:14px;font-weight:700}
+.c-info{flex:1;min-width:0}
+.c-name{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c-org{font-size:11px;color:var(--g500);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c-cat{font-size:10px;font-weight:600;padding:2px 7px;border-radius:4px;
+  background:var(--navy-l);color:var(--navy);flex-shrink:0;white-space:nowrap}
+.c-topics{font-size:12px;color:var(--g700);margin-top:6px;line-height:1.5;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.star-o{color:var(--orange);font-size:11px}
+
+/* ─── PLACEHOLDER / LOADING ─── */
+.ph{padding:40px 20px;text-align:center;color:var(--g500)}
+.ph-ico{font-size:36px;margin-bottom:10px}
+.ph-txt{font-size:13px;line-height:1.7}
+.spin-wrap{padding:30px 20px;text-align:center;color:var(--navy)}
+.spinner{width:30px;height:30px;border:3px solid var(--orange-l);
+  border-top-color:var(--orange);border-radius:50%;
+  animation:spin .8s linear infinite;margin:0 auto 12px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spin-txt{font-size:13px}
+
+/* ─── AI RESULT ─── */
+.ai-out{padding:14px 16px;font-size:13px;line-height:1.8;color:var(--g700)}
+.ai-block{background:var(--g50);border-left:3px solid var(--orange);
+  padding:10px 12px;border-radius:0 8px 8px 0;margin:8px 0}
+.ai-name{font-size:14px;font-weight:700;color:var(--navy);display:block;margin-bottom:4px}
+.ai-item{margin:2px 0;color:var(--g700)}
+.ai-src{font-size:11px;color:var(--g500);margin-top:6px;font-style:italic}
+.web-badge{display:inline-flex;align-items:center;gap:4px;background:#e8f4fd;
+  color:#1565c0;font-size:10px;font-weight:700;padding:2px 8px;border-radius:4px}
+
+/* ─── DETAIL ─── */
+.detail{background:#fff;border-radius:16px;box-shadow:0 2px 12px rgba(4,59,114,.07);
+  overflow:hidden;margin-top:16px;display:none}
+.detail.on{display:block}
+.d-hdr{background:linear-gradient(135deg,var(--navy),var(--navy-m));
+  padding:22px 24px;color:#fff;display:flex;gap:16px;align-items:flex-start}
+.d-av{width:56px;height:56px;border-radius:12px;background:rgba(255,255,255,.15);
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;font-weight:800;flex-shrink:0;border:2px solid rgba(245,130,32,.5)}
+.d-ttl h2{font-size:18px;font-weight:800}
+.d-ttl p{font-size:12px;opacity:.7;margin-top:3px}
+.d-cat{margin-top:7px;background:var(--orange);color:#fff;font-size:11px;
+  font-weight:700;padding:3px 9px;border-radius:4px;display:inline-block}
+.d-body{padding:22px 24px}
+.d-sec{margin-bottom:18px}
+.d-sec-ttl{font-size:11px;font-weight:700;color:var(--orange);letter-spacing:.5px;
+  margin-bottom:7px;display:flex;align-items:center;gap:6px}
+.d-sec-ttl::after{content:'';flex:1;height:1px;background:var(--g100)}
+.d-val{font-size:13px;color:var(--g700);line-height:1.7}
+
+/* ─── TABS ─── */
+.tabs{display:flex;gap:0;border-bottom:2px solid var(--g100)}
+.tab{padding:10px 18px;font-size:12px;font-weight:600;cursor:pointer;
+  color:var(--g500);border-bottom:2px solid transparent;margin-bottom:-2px;transition:all .12s}
+.tab.on{color:var(--orange);border-bottom-color:var(--orange)}
+.tab-body{display:none}
+.tab-body.on{display:block}
+
+.empty{padding:36px;text-align:center}
+.empty-ico{font-size:38px;margin-bottom:8px}
+.empty-txt{font-size:13px;color:var(--g500)}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div class="hdr-in">
+    <div class="logo">미래에셋증권</div>
+    <div class="hdr-title">
+      <h1>리더십 아카데미 강사 검색</h1>
+      <p>인재개발팀 · Leadership Academy Speaker Pool</p>
+    </div>
+    <div class="ai-pill"><div class="dot"></div>DB + 스마트 추천</div>
+  </div>
+</div>
+
+<div class="main">
+
+  <div class="stats">
+    <div class="stat"><div class="stat-ico bg-n">👥</div><div><div class="stat-num" id="totalCnt">58</div><div class="stat-lbl">등록 강사 (DB)</div></div></div>
+    <div class="stat"><div class="stat-ico bg-o">🎯</div><div><div class="stat-num">15</div><div class="stat-lbl">강의 분야</div></div></div>
+    <div class="stat"><div class="stat-ico bg-n">🌐</div><div><div class="stat-num">+10명</div><div class="stat-lbl">추가 강사 지식베이스</div></div></div>
+    <div class="stat"><div class="stat-ico bg-o">⭐</div><div><div class="stat-num" id="starCnt">5</div><div class="stat-lbl">선호 강사</div></div></div>
+  </div>
+
+  <div class="search-box-wrap">
+    <div class="s-label">강사 또는 주제 검색</div>
+    <div class="s-row">
+      <input class="s-input" id="q" type="text"
+        placeholder="강사명, 키워드 입력 (예: 리더십, AI, 조직문화, 성과관리, 임원 코칭...)"
+        autocomplete="off"/>
+      <button class="btn" id="searchBtn" onclick="doSearch()">🔍 검색</button>
+    </div>
+    <div class="chips">
+      <span class="chip on"  onclick="setChip(this,'all')">전체</span>
+      <span class="chip" onclick="setChip(this,'리더십')">리더십</span>
+      <span class="chip" onclick="setChip(this,'조직문화')">조직문화·HR</span>
+      <span class="chip" onclick="setChip(this,'AI')">AI·디지털</span>
+      <span class="chip" onclick="setChip(this,'경영전략')">경영전략</span>
+      <span class="chip" onclick="setChip(this,'건강')">건강·멘탈</span>
+      <span class="chip" onclick="setChip(this,'트렌드')">트렌드·경제</span>
+      <span class="chip" onclick="setChip(this,'인문학')">인문학·철학</span>
+      <span class="chip" onclick="setChip(this,'소통')">소통·스피치</span>
+      <span class="chip" onclick="setChip(this,'뇌과학')">뇌과학</span>
+      <span class="chip" onclick="setChip(this,'star')">⭐ 선호 강사</span>
+    </div>
+  </div>
+
+  <div class="grid">
+    <!-- DB Panel -->
+    <div class="panel">
+      <div class="panel-hdr">
+        <div class="panel-ttl"><div class="p-ico p-ico-n">🗂</div>강사 Pool (내부 DB)</div>
+        <div class="badge" id="dbBadge">58명</div>
+      </div>
+      <div class="panel-body" id="dbList"></div>
+    </div>
+
+    <!-- AI+Web Panel -->
+    <div class="panel">
+      <div class="panel-hdr">
+        <div class="panel-ttl"><div class="p-ico p-ico-o">✨</div>추가 강사 추천 + 외부 검색</div>
+        <div class="badge" id="aiStatus">대기중</div>
+      </div>
+      <div class="tabs" id="aiTabs" style="display:none">
+        <div class="tab on" onclick="switchTab(this,'t-ai')">💡 추가 강사 추천</div>
+        <div class="tab" onclick="switchTab(this,'t-web')">🔗 외부 검색 링크</div>
+      </div>
+      <div class="panel-body">
+        <div class="tab-body on" id="t-ai">
+          <div class="ph" id="aiPh"><div class="ph-ico">🤖</div><div class="ph-txt">검색어를 입력하면<br>AI가 추가 강사를 추천합니다</div></div>
+        </div>
+        <div class="tab-body" id="t-web">
+          <div class="ph" id="webPh"><div class="ph-ico">🌐</div><div class="ph-txt">검색어를 입력하면<br>웹에서 최신 강사 정보를 찾습니다</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Detail -->
+  <div class="detail" id="detail">
+    <div class="d-hdr">
+      <div class="d-av" id="dAv">강</div>
+      <div class="d-ttl">
+        <h2 id="dName">-</h2>
+        <p id="dOrg">-</p>
+        <div class="d-cat" id="dCat">-</div>
+      </div>
+    </div>
+    <div class="d-body">
+      <div class="d-sec"><div class="d-sec-ttl">주요 강의 주제</div><div class="d-val" id="dTopics">-</div></div>
+      <div class="d-sec"><div class="d-sec-ttl">콘텐츠 · 채널</div><div class="d-val" id="dContent">-</div></div>
+      <div class="d-sec"><div class="d-sec-ttl">특강료</div><div class="d-val" id="dFee">-</div></div>
+      <div class="d-sec"><div class="d-sec-ttl">비고</div><div class="d-val" id="dNote">-</div></div>
+    </div>
+  </div>
+
+</div><!-- /main -->
+
+<script>
+// ═══════════════════════════════════════════════════════════
+// DB (검증 완료 2026.06)
+// ═══════════════════════════════════════════════════════════
+const DB = [
+  {id:1,name:"홍정기 교수",org:"차 의과학대학교 스포츠의학대학원장",cat:"건강",topics:"재활 트레이너 – 혈당·거북목·근력관리 운동 실습 가능",content:"유퀴즈",fee:"",note:"",star:false},
+  {id:2,name:"김주환 교수",org:"연세대학교 언론홍보영상학부",cat:"건강·마음관리",topics:"마음의 근육, 회복탄력성을 키워라 / 내면 소통",content:"회복탄력성 / 유퀴즈",fee:"",note:"",star:true},
+  {id:3,name:"박용우 교수",org:"강북삼성병원 가정의학과",cat:"건강",topics:"비만 전문가, 한 달 다이어트 플랜",content:"내 몸 혁명",fee:"KMA 기준 240만원(1h)/360만원(2h)",note:"",star:false},
+  {id:4,name:"김지용 원장",org:"연세웰 정신건강의학과의원",cat:"건강·심리",topics:"스트레스 관리법 / 우울증·무기력·동기부여",content:"유퀴즈 / 세바시",fee:"",note:"",star:false},
+  {id:5,name:"윤대현 교수",org:"서울대학교병원 강남센터 정신건강의학과",cat:"건강·멘탈관리",topics:"리더를 위한 멘탈관리 / 조직 건강",content:"유퀴즈 / 방구석1열",fee:"",note:"삼성·SK 등 기업 강연 경험",star:false},
+  {id:6,name:"이승훈 교수",org:"서울대학교병원 신경과",cat:"건강",topics:"뇌졸중 예방과 뇌 건강 관리 / 리더를 위한 뇌건강·인지기능 유지법",content:"유퀴즈",fee:"",note:"",star:false},
+  {id:7,name:"임춘성 교수",org:"연세대학교 산업공학과",cat:"리더십",topics:"공학과 경영학 연결 / 포용·다양성·혁신",content:"룰메이커 / 역량 / 매개하라",fee:"",note:"",star:false},
+  {id:8,name:"조용민 대표",org:"언바운드랩데브 (전 구글코리아 상무, 연세대 공과대학 겸임교수)",cat:"리더십·AI",topics:"AI 스타트업 투자 / 인정받는 사람의 세 가지 역량과 태도 / AI 시대 성과를 만드는 리더십",content:"세바시",fee:"",note:"저서: 언락 AI(2025), 언바운드",star:false},
+  {id:9,name:"김경일 교수",org:"아주대학교 심리학과",cat:"리더십·인지심리",topics:"CEO의 심리학, 이끌지 말고 이끌게 하라 / 인지심리학 기반 리더십·소통·의사결정",content:"tvN 어쩌다어른 / 세바시",fee:"",note:"삼성HR 자문교수",star:true},
+  {id:10,name:"신동엽 교수",org:"연세대학교 경영학과",cat:"리더십·경영전략",topics:"저성장 위기 시대의 경영전략 / 변화혁신 리더십",content:"세바시 / EBS 비즈니스리뷰",fee:"",note:"",star:false},
+  {id:11,name:"김언수 교수",org:"고려대학교 경영대학 교수 (학장, 2024.9~2026.8)",cat:"경영전략·조직관리",topics:"진정한 전략은 성과를 낸다 / 전략경영·경쟁전략",content:"동아비즈니스리뷰",fee:"",note:"",star:false},
+  {id:12,name:"정동일 교수",org:"연세대학교 경영대학 매니지먼트",cat:"리더십·커뮤니케이션",topics:"진정한 리더십은 커뮤니케이션부터 다르다",content:"세바시 / 유튜브",fee:"",note:"",star:false},
+  {id:13,name:"강성춘 교수",org:"서울대학교 경영대학 석학연구교수",cat:"조직문화·HR",topics:"기업의 지속성장을 위한 기업문화 / 전략적 인적자원관리·HR",content:"EBS 비즈니스리뷰",fee:"",note:"LG전자 사외이사",star:false},
+  {id:14,name:"구정우 교수",org:"성균관대학교 사회학과",cat:"조직문화·리더십",topics:"세대 갈등의 돌파구: 협력 개인주의 / ESG와 조직",content:"세바시",fee:"",note:"",star:false},
+  {id:15,name:"김성준 교수",org:"국민대학교 경영대학원 리더십·코칭 겸임교수",cat:"조직문화·리더십",topics:"새로운 시도, 달리해야 미래가 바뀐다 / 전략적 사고",content:"유튜브 / 강연",fee:"",note:"",star:false},
+  {id:16,name:"조대연 교수",org:"고려대학교 HRD정책연구소 소장",cat:"리더십·HR",topics:"기업의 성장문화를 주도하는 리더의 역할 / HR 트렌드",content:"강연 / EBS",fee:"",note:"",star:false},
+  {id:17,name:"류랑도 대표",org:"㈜한국성과코칭협회",cat:"리더십·성과관리",topics:"일 잘하는 사람은 어떻게 다른가? / 탁월한 성과창출 리더의 역할과 책임",content:"세바시 / 유튜브",fee:"",note:"",star:true},
+  {id:18,name:"강형근 대표",org:"HK&Company (전 아디다스코리아 부사장)",cat:"리더십·변화혁신",topics:"혁신 리더의 승리 전략 / AI시대 미래 리더의 역량·변화혁신",content:"CBS 세바시",fee:"",note:"전 세계 10인 아디다스 브랜드 디렉터",star:false},
+  {id:19,name:"신제구 교수",org:"서울과학종합대학원 초빙교수",cat:"리더십·조직관리",topics:"리더의 권리장전 / 임원·직책자 리더십 실전 전략",content:"강연 / 도서",fee:"",note:"임원·직책자 전문",star:false},
+  {id:20,name:"김동재 교수",org:"연세대학교 국제학대학원",cat:"경영전략·의사결정",topics:"글로벌 전략의 핵심 성공요인 / 전략적 사고·의사결정",content:"강연 / 도서",fee:"",note:"와튼스쿨 전략경영 박사",star:false},
+  {id:21,name:"문성후 박사",org:"㈜원코칭 대표이사",cat:"리더십·코칭",topics:"리더가 가져야 할 태도와 마인드셋 / 성장과 리더십의 시작점",content:"강연 / 도서",fee:"",note:"ESG경영 전문",star:false},
+  {id:22,name:"이무원 교수",org:"연세대학교 경영대학 정교수 (현대자동차/YSB 석좌교수)",cat:"경영전략·리더십",topics:"동적역량 제고를 위한 혁신조직과 전략 / 조직이론",content:"강연 / 논문",fee:"",note:"스탠퍼드 박사",star:false},
+  {id:23,name:"이중학 교수",org:"가천대학교 경영대학 HR데이터분석",cat:"조직문화·리더십",topics:"데이터로 보는 요즘 인사(HR) 이야기 / 데이터 기반 조직관리",content:"강연 / 도서",fee:"",note:"",star:false},
+  {id:24,name:"신재용 교수",org:"서울대학교 경영학과",cat:"조직문화·성과관리",topics:"공정한 보상과 조직 성과 / 세대공감 HR",content:"강연 / 연구",fee:"",note:"",star:false},
+  {id:25,name:"이경일 대표",org:"㈜솔트룩스",cat:"AI·빅데이터",topics:"AI가 이끄는 미래, 산업과 기술의 대전환",content:"세바시",fee:"",note:"",star:true},
+  {id:26,name:"정재승 교수",org:"카이스트 바이오및뇌공학과",cat:"AI·뇌과학",topics:"인공지능의 시대, 인간의 뇌를 성찰하다 / AI 미래",content:"알쓸신잡 / 신한은행",fee:"",note:"신한은행 섭외 6개월 소요",star:false},
+  {id:27,name:"노정석 대표",org:"비팩토리 (AI 스타트업)",cat:"AI",topics:"AI로 인한 세상의 변화 / 창업·혁신",content:"내일은 투자왕(김단테)",fee:"",note:"구글 엔지니어 출신, 구글에 회사 매각 경험",star:false},
+  {id:28,name:"김지현 부사장",org:"SK경영경제연구소",cat:"AI·혁신전략",topics:"4차 산업혁명의 시대, 기업의 혁신 전략",content:"티타임즈 / 세바시",fee:"",note:"",star:false},
+  {id:29,name:"강양석 대표",org:"DEEPSKILL",cat:"AI·데이터리터러시",topics:"매니저를 위한 데이터 리터러시 / 데이터 기반 조직문화",content:"동아비즈니스리뷰",fee:"",note:"전 COO 출신 데이터전략가",star:false},
+  {id:30,name:"김대식 교수",org:"카이스트 전자및전기공학과",cat:"AI·뇌과학",topics:"생성형 AI에서 AGI까지 / AI 시대 인간의 역할",content:"세바시 / EBS",fee:"",note:"뇌과학·인문학 융합 강연",star:false},
+  {id:31,name:"장동선 교수",org:"한양대학교 창의융합교육원 전임교수 / 궁금한뇌연구소 대표",cat:"뇌과학·AI",topics:"뇌과학자가 바라보는 AI시대의 미래 / 동기부여·인간관계·뇌과학",content:"유퀴즈 / 알쓸신잡2 / 세바시",fee:"",note:"2023년~ 한양대 전임교수. 삼성·LG·한화 등 기업 강연 다수. 저서: AI가 인간에게 묻다(2022), 행복은 뇌 안에(2023)",star:false},
+  {id:32,name:"김대수 교수",org:"카이스트 생명과학기술대학",cat:"뇌과학·인문학",topics:"뇌 과학이 인생에 필요한 순간 / 뇌과학과 인간관계",content:"유퀴즈 / 어쩌다어른",fee:"",note:"카이스트 우수강의상 3회 연속, 정재승 강력추천",star:false},
+  {id:33,name:"김범준 교수",org:"성균관대학교 통계물리학",cat:"양자역학·과학",topics:"세상 물정의 물리학 / 양자역학으로 보는 세상",content:"과학을 보다",fee:"",note:"",star:false},
+  {id:34,name:"김상욱 교수",org:"경희대학교 물리학과",cat:"양자역학·과학",topics:"양자역학의 핵심 개념 / 과학적 사고법",content:"EBS 지식",fee:"",note:"",star:false},
+  {id:35,name:"김용섭 소장",org:"날카로운상상력연구소",cat:"트렌드·리더십",topics:"트렌드 인사이트 / 리더의 각성: 새로운 경영 트렌드, 강한 리더십",content:"머니트렌드 / 라이프트렌드",fee:"",note:"",star:false},
+  {id:36,name:"김난도 교수",org:"서울대학교 소비자학과",cat:"트렌드·경영전략",topics:"대한민국 소비 트렌드 최근 흐름 / 경영전략 키워드",content:"어쩌다어른 / 트렌드코리아",fee:"",note:"트렌드코리아 저자",star:true},
+  {id:37,name:"김광석 교수",org:"한국경제산업연구원 (한양대 겸임교수)",cat:"경제·트렌드",topics:"포스트AI 시대 경제지도 / 디지털 경제 분석",content:"티타임즈 / 세바시",fee:"",note:"",star:false},
+  {id:38,name:"조영태 교수",org:"서울대학교 인구정책연구센터",cat:"트렌드·미래예측",topics:"인구학의 눈으로 기획하는 미래 / 인구변화와 경영전략",content:"강연 / 도서",fee:"",note:"",star:false},
+  {id:39,name:"김은성 아나운서",org:"KBS 공채 24기 아나운서",cat:"스피치·설득·소통",topics:"리더의 언어 / 성공스피치 설득의 기술",content:"적을 만들지 않고 이기는 말하기 기술",fee:"",note:"",star:false},
+  {id:40,name:"강원국 작가",org:"전 대통령 연설비서관",cat:"글쓰기·소통·리더십",topics:"말로 글로 행복한 삶 / 대통령의 글쓰기 / 임원 커뮤니케이션",content:"어쩌다어른 / 차이나는클라스",fee:"",note:"김대중·노무현 연설비서관",star:false},
+  {id:41,name:"김지윤 박사",org:"가래나무 아카데미 대표",cat:"국제정세·경제·리더십",topics:"미중 패권경쟁과 한반도 / 국제정세 변화와 한국 정치경제",content:"유퀴즈 / 어쩌다어른",fee:"",note:"GR코리아 상임고문",star:false},
+  {id:42,name:"나민애 교수",org:"서울대학교 기초교육원 글쓰기",cat:"글쓰기·인문학",topics:"나를 살리는 글쓰기 / 독서, 내 인생의 지도",content:"유퀴즈 / 세바시",fee:"",note:"서울대 강의평가 1위",star:false},
+  {id:43,name:"박소연 대표",org:"시간과 생각",cat:"자기개발·리더십",topics:"성과 창출과 협업을 위한 리더의 기본기 / 일하는 삶을 의미있게",content:"팀장스쿨",fee:"",note:"신임 팀장~임원 교육 모두 가능",star:false},
+  {id:44,name:"한근태 대표",org:"한스컨설팅",cat:"자기개발·리더십",topics:"잠들기 전 10분이 나의 내일을 결정한다 / 리더의 자기관리",content:"강연 / 도서",fee:"",note:"",star:false},
+  {id:45,name:"박웅현 대표",org:"TBWA KOREA 조직문화연구소장",cat:"철학·인문학·창의성",topics:"인생을 대하는 우리의 자세 / 일상에 인문학이 필요한 이유",content:"여덟 단어 / 티타임즈",fee:"",note:"",star:false},
+  {id:46,name:"신병주 교수",org:"건국대학교 사학과",cat:"역사·인문학·리더십",topics:"조선 리더십에서 배우는 현대 경영 / 역사 인문학 강연",content:"역사저널 그날 / 어쩌다어른",fee:"",note:"",star:false},
+  {id:47,name:"심용환 소장",org:"심용환 역사N교육연구소",cat:"역사·인문학·리더십",topics:"세대간 소통, 역사에서 길을 찾다 / 역사·리더십 통찰",content:"강연 / 도서",fee:"",note:"",star:false},
+  {id:48,name:"허태균 교수",org:"고려대학교 심리학과",cat:"심리·리더십",topics:"나를 행복하게 하는 착각의 심리 / 사회심리·조직문화·리더십",content:"어쩌다어른 / 세바시",fee:"",note:"",star:false},
+  {id:49,name:"이동귀 교수",org:"연세대학교 심리학과",cat:"심리·자기이해",topics:"당신은 행복한 완벽주의자입니까? / 심리·소통",content:"강연 / 도서",fee:"",note:"",star:false},
+  {id:50,name:"양창순 원장",org:"마인드앤컴퍼니 대표",cat:"심리·리더십·멘탈",topics:"사는 게 내 마음 같지 않을 때 / 리더의 정신건강",content:"강연 / 도서",fee:"",note:"",star:false},
+  {id:51,name:"박재연 소장",org:"리플러스 인간연구소",cat:"조직문화·소통",topics:"내 감정을 책임질 때 찾아오는 자유 / 비폭력대화·조직소통",content:"tvN 어쩌다어른",fee:"",note:"",star:false},
+  {id:52,name:"변연배 대표",org:"딜리버리N (전 우아한형제들 부사장)",cat:"HR·조직문화",topics:"성장하는 기업에는 성공하는 HR이 있다 / HR·조직문화·기업성장",content:"강연 / 도서",fee:"",note:"",star:false},
+  {id:53,name:"김현정 코치",org:"Executive Coach Society 대표코치",cat:"리더십·코칭",topics:"리더들을 위한 그룹 코칭 설계 / 리더십 코칭",content:"강연 / 코칭",fee:"",note:"",star:false},
+  {id:54,name:"황이석 교수",org:"서울대학교 경영대학 회계학",cat:"재무·경영전략",topics:"재무회계와 경영의사결정 / 기업 재무전략",content:"강연 / 연구",fee:"",note:"",star:false},
+  {id:55,name:"신현한 교수",org:"연세대학교 경영대학",cat:"재무전략·경영전략",topics:"기업의 재무전략 / 재무관리",content:"강연 / 연구",fee:"",note:"국민연금기금운용 위원",star:false},
+  {id:56,name:"박종원 박사",org:"한국원자력연구원",cat:"로보틱스·첨단기술",topics:"원자력·로보틱스 기술혁신 / 첨단기술과 미래 산업",content:"강연 / 연구",fee:"",note:"",star:false},
+  {id:57,name:"최재붕 교수",org:"성균관대학교 기계공학부",cat:"AI·4차산업·혁신",topics:"4차 산업혁명이 각 산업 트렌드를 바꾼다 / AI시대 기업 대응전략",content:"세바시 / 어쩌다어른",fee:"",note:"포노 사피엔스 저자",star:false},
+  {id:58,name:"신영철 교수",org:"강북삼성병원 정신건강의학과",cat:"건강·스트레스관리",topics:"마인드 컨트롤, 스트레스 관리법 / 직장인 번아웃 예방",content:"강연 / 방송",fee:"",note:"",star:false},
+];
+
+let curFilter='all', selId=null;
+
+function getInit(n){return n.replace(/\s/g,'')[0]||'?'}
+
+function filterDB(q,f){
+  return DB.filter(s=>{
+    const mf = f==='all'?true : f==='star'?s.star :
+      (s.cat+s.topics+s.name+s.org).includes(f);
+    const words = q.trim().toLowerCase().split(/\s+/).filter(w=>w.length>0);
+    const target = (s.name+s.org+s.cat+s.topics+s.content).toLowerCase();
+    // 단어 중 하나라도 매칭되면 표시 (불용어 제외)
+    const stopWords = new Set(['강사','추천','교수','관련','검색','분야','주제']);
+    const mq = words.length===0 ? true :
+      words.filter(w=>!stopWords.has(w)).some(w=>w.length>1 && target.includes(w));
+    return mf&&mq;
+  });
+}
+
+function renderDB(q,f){
+  const el=document.getElementById('dbList');
+  el.innerHTML='';
+  const res=filterDB(q,f);
+  document.getElementById('dbBadge').textContent=res.length+'명';
+  if(!res.length){
+    el.innerHTML=`<div class="empty"><div class="empty-ico">🔎</div><div class="empty-txt">검색 결과가 없습니다</div></div>`;
+    return;
+  }
+  res.forEach(s=>{
+    const d=document.createElement('div');
+    d.className='card'+(s.id===selId?' sel':'');
+    d.onclick=()=>showDetail(s,d);
+    d.innerHTML=`<div class="card-top">
+      <div class="avatar">${getInit(s.name)}</div>
+      <div class="c-info">
+        <div class="c-name">${s.name}${s.star?' <span class="star-o">⭐</span>':''}</div>
+        <div class="c-org">${s.org}</div>
+      </div>
+      <div class="c-cat">${s.cat}</div>
+    </div>
+    <div class="c-topics">${s.topics}</div>`;
+    el.appendChild(d);
+  });
+}
+
+function showDetail(s,el){
+  selId=s.id;
+  document.querySelectorAll('.card').forEach(c=>c.classList.remove('sel'));
+  el&&el.classList.add('sel');
+  document.getElementById('dAv').textContent=getInit(s.name);
+  document.getElementById('dName').textContent=s.name+(s.star?' ⭐':'');
+  document.getElementById('dOrg').textContent=s.org;
+  document.getElementById('dCat').textContent=s.cat;
+  document.getElementById('dTopics').textContent=s.topics;
+  document.getElementById('dContent').textContent=s.content||'-';
+  document.getElementById('dFee').textContent=s.fee||'문의 필요';
+  document.getElementById('dNote').textContent=s.note||'-';
+  const dp=document.getElementById('detail');
+  dp.classList.add('on');
+  dp.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+function setChip(el,key){
+  document.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));
+  el.classList.add('on');
+  curFilter=key;
+  renderDB(document.getElementById('q').value,key);
+}
+
+function switchTab(el,id){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
+  document.querySelectorAll('.tab-body').forEach(t=>t.classList.remove('on'));
+  el.classList.add('on');
+  document.getElementById(id).classList.add('on');
+}
+
+// ═══════════════════════════════════════════════════════════
+// 추가 강사 지식베이스 (DB 미등록 강사 키워드 매핑)
+// ═══════════════════════════════════════════════════════════
+const EXTRA = [
+  {name:"김학주 교수", org:"한동대학교 AI융합학부 (전 삼성증권 리서치센터장·상무)", cat:"경제·금융·투자전략",
+   topics:"글로벌 경제 흐름과 투자 전략 / 불확실성 시대의 포트폴리오 전략 / AI·빅테크 시대의 투자 기회",
+   content:"삼프로TV / 경제조선 / 유튜브 김학주리서치",
+   note:"전 삼성증권 리서치센터장·상무, 우리자산운용 CIO·전무, 7년 연속 베스트 애널리스트. 증권·금융사 임원 대상 강연에 특히 적합.",
+   keys:["김학주","경제","투자","금융","증권","포트폴리오","자산","애널리스트","주식","자산운용"]},
+  {name:"최진기 강사", org:"오마이스쿨 대표 (전 이투스 강사)", cat:"경제·인문학",
+   topics:"경제로 읽는 세상 / 인문학적 통찰과 현실 적용 / 세계사 경제사 강의",
+   content:"EBS / 유튜브 최진기의 지식한끼",
+   note:"스타 인문학·경제 강사. 대중적 언어로 어려운 경제를 풀어내 임원 교양 강의로 인기.",
+   keys:["최진기","경제","인문","세계사","시사","교양"]},
+  {name:"조현영 교수", org:"연세대학교 경영대학 (마케팅 전공)", cat:"마케팅·소비자행동",
+   topics:"소비자 심리와 마케팅 전략 / 데이터 기반 마케팅 의사결정",
+   content:"강연 / 학술연구",
+   note:"마케팅·소비자 행동 전문. 임원 대상 브랜드 전략 강연 다수.",
+   keys:["마케팅","소비자","브랜드","조현영","광고"]},
+  {name:"이지성 작가", org:"작가·강연자", cat:"자기개발·인문학",
+   topics:"리딩으로 리드하라 / 꿈꾸는 다락방 / 에이트: 인공지능에게 대체되지 않는 나",
+   content:"유튜브 이지성TV / 저서 다수",
+   note:"자기계발 분야 베스트셀러 작가. AI 시대 인간 역량 강화 메시지로 임원 동기부여 강연 적합.",
+   keys:["이지성","독서","자기계발","꿈","동기","AI인간"]},
+  {name:"홍익희 교수", org:"세종대학교 대우교수 (전 KOTRA)", cat:"경제·국제정세·유대인",
+   topics:"유대인 경제사 / 달러 이야기 / 글로벌 경제 패권의 역사",
+   content:"유튜브 홍익희 / 저서: 유대인 이야기 외 다수",
+   note:"경제사·국제금융 전문. 금융사 임원 대상 글로벌 경제 흐름 강의로 인기.",
+   keys:["홍익희","유대인","달러","경제사","국제","금융사","패권"]},
+  {name:"김미경 강사", org:"MKYU 대표 (아트스피치)", cat:"동기부여·리더십·소통",
+   topics:"급변하는 시대, 자존감 있는 리더로 성장하기 / 성공습관 / 여성 리더십",
+   content:"세바시 / EBS / 저서: 김미경의 리부트 외",
+   note:"국내 최고 동기부여 강사. 임원~전 직급 아우르는 열정·변화 메시지.",
+   keys:["김미경","동기","열정","리더십","자존감","성공","여성"]},
+  {name:"박정열 소장", org:"현대자동차 인재개발원 소장 (前)", cat:"리더십·조직개발·코칭",
+   topics:"일의 의미와 몰입 / 직책자 리더십 / 성인 학습과 조직개발",
+   content:"강연 / 저서: 일의 격",
+   note:"기업 내 리더십 교육 전문가. HRD 및 임원 코칭 분야 최고 권위자 중 한 명.",
+   keys:["박정열","몰입","일의의미","HRD","조직개발","코칭","리더십"]},
+  {name:"김봉진 의장", org:"우아한형제들 의장 (배달의민족 창업자)", cat:"창업·혁신·리더십",
+   topics:"스타트업 리더십 / 실패와 성장 / 조직문화와 브랜드",
+   content:"세바시 / 각종 강연",
+   note:"배달의민족 창업자. 실전 창업·혁신 스토리로 임원 변화혁신 강연에 적합.",
+   keys:["김봉진","배달의민족","창업","스타트업","혁신","브랜드","조직문화"]},
+  {name:"유현준 교수", org:"홍익대학교 건축학과 / 유현준건축사사무소 대표", cat:"인문학·공간·창의성",
+   topics:"공간이 사람을 바꾼다 / 도시의 미래 / 건축으로 읽는 사회",
+   content:"tvN 어쩌다어른 / 알쓸신잡 / 저서 다수",
+   note:"공간·건축 인문학으로 리더의 시각을 넓히는 강연. 임원 교양 강의로 인기.",
+   keys:["유현준","건축","공간","도시","인문","창의"]},
+  {name:"오종철 교수", org:"가톨릭대학교 의과대학 / 정신건강의학과 전문의", cat:"건강·심리·리더십",
+   topics:"임원을 위한 정신건강 관리 / 번아웃 예방과 회복 / 리더의 감정 조절",
+   content:"강연 / 방송",
+   note:"임원·직책자 번아웃·멘탈 관리 전문. 기업 임원 대상 강연 다수.",
+   keys:["오종철","번아웃","멘탈","정신건강","임원","회복","감정"]},
+];
+
+// ═══════════════════════════════════════════════════════════
+// 검색 메인
+// ═══════════════════════════════════════════════════════════
+function doSearch(){
+  const q=document.getElementById('q').value.trim();
+  renderDB(q,curFilter);
+
+  const aiTab=document.getElementById('t-ai');
+  const webTab=document.getElementById('t-web');
+
+  if(!q){
+    document.getElementById('aiStatus').textContent='대기중';
+    document.getElementById('aiTabs').style.display='none';
+    aiTab.innerHTML=`<div class="ph"><div class="ph-ico">🤖</div><div class="ph-txt">검색어를 입력하면<br>추가 강사 정보를 표시합니다</div></div>`;
+    webTab.innerHTML=`<div class="ph"><div class="ph-ico">🌐</div><div class="ph-txt">검색어를 입력하면<br>관련 강사를 추천합니다</div></div>`;
+    return;
+  }
+
+  document.getElementById('aiTabs').style.display='flex';
+  document.getElementById('aiStatus').textContent='검색완료';
+
+  // DB 미등록 강사 스마트 매칭
+  renderExtraResults(q, aiTab, webTab);
+}
+
+// ═══════════════════════════════════════════════════════════
+// 추가 강사 매칭 렌더링
+// ═══════════════════════════════════════════════════════════
+function renderExtraResults(q, aiTab, webTab){
+  const lq = q.toLowerCase();
+
+  // 키워드 매칭 점수 계산
+  const stopWords = new Set(['강사','추천','교수','관련','검색','분야','주제']);
+  const words = lq.split(/\s+/).filter(w=>w.length>1 && !stopWords.has(w));
+
+  function score(sp){
+    let s = 0;
+    const combined = (sp.name+sp.org+sp.cat+sp.topics+sp.note+sp.keys.join(' ')).toLowerCase();
+    words.forEach(w=>{
+      // 이름 매칭 최고 점수
+      if(sp.name.toLowerCase().includes(w)) s += 100;
+      // keys 배열 매칭
+      sp.keys.forEach(k=>{ if(k.toLowerCase().includes(w)||w.includes(k.toLowerCase())) s+=10; });
+      // 전체 텍스트 매칭
+      if(combined.includes(w)) s += 5;
+    });
+    return s;
+  }
+
+  const matched = EXTRA
+    .map(sp=>({...sp, _score:score(sp)}))
+    .filter(sp=>sp._score>0)
+    .sort((a,b)=>b._score-a._score);
+
+  // AI 추천 탭: 매칭된 추가 강사
+  if(matched.length){
+    let html='<div class="ai-out">';
+    html+=`<div style="margin-bottom:12px;font-size:12px;color:var(--g500)">💡 내부 DB 외 관련 강사 ${matched.length}명을 찾았습니다</div>`;
+    matched.forEach(sp=>{
+      html+=`<div class="ai-block">
+        <span class="ai-name">🎤 ${sp.name} <span style="font-weight:400;font-size:12px;color:var(--g500)">/ ${sp.org}</span></span>
+        <div class="ai-item">• 분야: <strong>${sp.cat}</strong></div>
+        <div class="ai-item">• 강의주제: ${sp.topics}</div>
+        <div class="ai-item">• 채널/저서: ${sp.content}</div>
+        <div class="ai-item" style="color:var(--navy);margin-top:4px">📌 ${sp.note}</div>
+      </div>`;
+    });
+    html+='</div>';
+    aiTab.innerHTML=html;
+  } else {
+    // 매칭 없을 때: DB에서 연관 카테고리 강사 추천
+    const dbMatched = DB.filter(s=>{
+      const c=(s.cat+s.topics+s.name+s.org).toLowerCase();
+      return lq.split(/\s+/).some(w=>w.length>1 && c.includes(w));
+    }).slice(0,4);
+
+    if(dbMatched.length){
+      let html='<div class="ai-out">';
+      html+=`<div style="margin-bottom:12px;font-size:12px;color:var(--g500)">💡 "${q}" 관련 내부 DB 추천 강사입니다</div>`;
+      dbMatched.forEach(sp=>{
+        html+=`<div class="ai-block">
+          <span class="ai-name">🎤 ${sp.name} <span style="font-weight:400;font-size:12px;color:var(--g500)">/ ${sp.org}</span></span>
+          <div class="ai-item">• 분야: <strong>${sp.cat}</strong></div>
+          <div class="ai-item">• 강의주제: ${sp.topics}</div>
+        </div>`;
+      });
+      html+='</div>';
+      aiTab.innerHTML=html;
+    } else {
+      aiTab.innerHTML=`<div class="ph"><div class="ph-ico">🔎</div><div class="ph-txt">"${q}"에 해당하는<br>추가 강사 정보가 없습니다<br><span style="font-size:11px;color:var(--g500)">다른 키워드로 검색해 보세요</span></div></div>`;
+    }
+  }
+
+  // 웹검색 탭: 검색 링크 제공 (로컬 환경에서는 직접 연결 불가이므로 안내)
+  webTab.innerHTML=`<div class="ai-out">
+    <div style="margin-bottom:14px;font-size:12px;color:var(--g500)">
+      <span class="web-badge">🌐 외부 검색</span>
+      &nbsp;아래 링크로 최신 강사 정보를 직접 검색하세요
+    </div>
+    <div class="ai-block">
+      <span class="ai-name" style="font-size:13px">🔍 "${q}" 강사 검색</span>
+      <div class="ai-item" style="margin-top:6px">
+        <a href="https://www.lecturernews.com/news/articleList.html?sc_word=${encodeURIComponent(q)}" target="_blank"
+           style="color:var(--navy);text-decoration:none;font-weight:600">
+          📰 한국강사신문 검색 →
+        </a>
+      </div>
+      <div class="ai-item" style="margin-top:4px">
+        <a href="https://trend-m.com/lecture/?bmode=list&search=${encodeURIComponent(q)}" target="_blank"
+           style="color:var(--navy);text-decoration:none;font-weight:600">
+          📋 트렌드M 강사 검색 →
+        </a>
+      </div>
+      <div class="ai-item" style="margin-top:4px">
+        <a href="https://www.google.com/search?q=${encodeURIComponent(q+' 강사 강연 임원')}" target="_blank"
+           style="color:var(--navy);text-decoration:none;font-weight:600">
+          🌐 Google 검색 →
+        </a>
+      </div>
+      <div class="ai-item" style="margin-top:4px">
+        <a href="https://search.naver.com/search.naver?query=${encodeURIComponent(q+' 강사 기업강연')}" target="_blank"
+           style="color:var(--navy);text-decoration:none;font-weight:600">
+          🟢 Naver 검색 →
+        </a>
+      </div>
+    </div>
+  </div>`;
+}
+
+document.getElementById('q').addEventListener('keydown',e=>{if(e.key==='Enter')doSearch()});
+
+// init
+renderDB('','all');
+document.getElementById('totalCnt').textContent=DB.length;
+document.getElementById('starCnt').textContent=DB.filter(s=>s.star).length;
+</script>
+</body>
+</html>
